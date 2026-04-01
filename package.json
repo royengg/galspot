@@ -1,0 +1,29 @@
+{
+  "name": "galspot",
+  "private": true,
+  "packageManager": "pnpm@10.16.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose -f infra/docker/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker/docker-compose.yml down -v",
+    "db:migrate": "pnpm --filter @galspot/api db:migrate",
+    "db:studio": "pnpm --filter @galspot/api db:studio"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.10",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "tsup": "^8.5.1",
+    "turbo": "^2.9.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
+  }
+}
